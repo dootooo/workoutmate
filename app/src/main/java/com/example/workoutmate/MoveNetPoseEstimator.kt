@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * MoveNet Lightning single-pose estimator. The model input is a 192x192 RGB
+ * MoveNet Thunder single-pose estimator. The model input is a 256x256 RGB
  * uint8 tensor, and the output is [1, 1, 17, 3] as (y, x, score).
  */
 class MoveNetPoseEstimator(context: Context) {
@@ -264,8 +264,8 @@ class MoveNetPoseEstimator(context: Context) {
 
     companion object {
         private const val TAG = "MoveNet"
-        private const val MODEL_ASSET = "movenet_lightning.tflite"
-        private const val INPUT_SIZE = 192
+        private const val MODEL_ASSET = "movenet_thunder.tflite"
+        private const val INPUT_SIZE = 256
         private const val GUIDE_LEFT = 0.06f
         private const val GUIDE_TOP = 0.02f
         private const val GUIDE_WIDTH = 0.88f

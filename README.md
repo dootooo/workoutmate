@@ -2,15 +2,15 @@
 
 **离线跳绳计数 App / Offline jump-rope counter for Android**
 
-WorkoutMate 使用手机摄像头和端侧姿态估计计数，视频与姿态数据不离开设备。正式计数已加入
-锁定躯干尺度、下肢运动冻结和停跳后禁止自动恢复；第二阶段分类器和轮换跳候选检测仍在
-离线验证和 debug 影子模式中测试。
+WorkoutMate 使用手机摄像头和端侧姿态估计计数，视频与姿态数据不离开设备。正式计数已升级为
+MoveNet Thunder 256 + 风格候选计数，并加入锁定躯干尺度、下肢运动冻结、低幅度过滤和
+受控恢复；第二阶段分类器仍在离线验证和 debug 影子模式中测试。
 
 WorkoutMate counts jump-rope reps from the phone camera using on-device pose
 estimation. Video and pose data stay on the device. Production counting now
-uses a locked torso scale, lower-body motion freeze and no automatic resume
-after a pause; the Phase 2 classifier and alternating-step candidate detector
-are still offline / debug-shadow research.
+uses MoveNet Thunder 256, a style-aware candidate counter, locked torso scale,
+lower-body motion freeze, low-amplitude rejection and controlled resume; the
+Phase 2 classifier is still offline / debug-shadow research.
 
 ---
 
@@ -18,8 +18,9 @@ are still offline / debug-shadow research.
 
 | 项目 / Item | 状态 / Status |
 |---|---|
-| 正式计数 / Production counter | 可用；停跳/擦汗/叉腰冻结已验证，轮换跳仍会少计 / Usable; post-set arm movements are frozen, alternating still undercounts |
+| 正式计数 / Production counter | 可用；最近实跳 100 计 101，站定/擦汗/叉腰不增加 / Usable; latest 100 jumps counted 101, post-set arm movements are frozen |
 | 第二阶段分类器 / Phase 2 classifier | 离线验证，未接入正式计数 / Offline only, not in production counting |
+| 风格候选计数 / Style candidate counter | 已接入正式计数 / In production |
 | 影子模式 / Shadow mode | debug 版可用，只写日志 / Debug builds only, log-only |
 | 数据 / Data | 仅成人数据参与当前模型；儿童数据排除 / Adult-only model; children's data excluded |
 | 平台 / Platform | Android API 24–37 |
@@ -30,8 +31,8 @@ are still offline / debug-shadow research.
 
 - 前置摄像头实时计数 / Front-camera real-time counting
 - 自由跳和定数模式 / Free and target-count modes
-- MoveNet Lightning 17 点单姿态估计，TensorFlow Lite 端侧推理 / On-device MoveNet Lightning pose estimation
-- 全身入镜引导、停跳自动暂停、手动结束（停跳后不自动恢复） / Full-body guidance, pause, manual finish (no auto-resume)
+- MoveNet Thunder 256 17 点单姿态估计，TensorFlow Lite 端侧推理 / On-device MoveNet Thunder 256 pose estimation
+- 全身入镜引导、停跳自动暂停、受控恢复 / Full-body guidance, pause and controlled resume
 - 跟脚波纹反馈 / Foot ripple feedback
 - 中英文界面，跟随系统语言 / Chinese/English UI based on system language
 - 首页液体 shader 背景；API 33+ 使用 RuntimeShader，API 24–32 使用 Canvas 兼容实现 / Liquid shader home background with a Canvas fallback
@@ -62,18 +63,19 @@ $env:JAVA_HOME='D:\Program Files\Android\Android Studio\jbr'
 当前正式链路 / Current production pipeline:
 
 ```text
-MoveNet 17 点
+MoveNet Thunder 256 17 点
 → 锁定躯干长度
-→ 髋部纵向信号（轮换时使用较高脚）
-→ EMA + 自适应带回差
+→ 风格判断：并脚 / 轮换
+→ 并脚髋部候选；轮换髋部 + 较高脚融合候选
 → 下肢运动冻结门控
 → 低幅度/走出画面事件过滤
 → 计数
 ```
 
 停跳 3 秒后暂停并冻结；擦汗、挠头、叉腰、走动不会自动恢复计数。  
-After a 3-second pause the counter freezes; arm/upper-body movements cannot
-resume it automatically.
+连续 3 次满足“下肢运动 + 足够幅度”的真实跳跃候选后，才允许受控恢复。  
+After a 3-second pause the counter freezes. Automatic arm/upper-body movements
+cannot resume it; resume requires 3 verified lower-body jump candidates.
 
 第二阶段研究 / Phase 2 research:
 
@@ -83,7 +85,7 @@ resume it automatically.
 → 离线门控模拟
 ```
 
-轮换跳候选检测原型 / Alternating-step candidate prototype:
+轮换跳候选检测（已接入正式计数） / Alternating-step candidate detection (in production):
 
 ```text
 风格比例 = 左右脚高度差幅度 / 髋部幅度
@@ -103,10 +105,10 @@ resume it automatically.
 ## 已知限制 / Known limitations
 
 - 停跳/擦汗/叉腰已冻结，不再继续计数 / Post-set arm movements are frozen
-- 并脚跳通常较准 / Feet-together is usually close
-- 轮换跳仍会少计，低抬腿最明显 / Alternating-step undercounts, especially with a low leg lift
-- 分段测试 50 个计 47，当前主要误差是少计 / Segmented 50-jump test counted 47; remaining error is undercount
-- 停跳后不自动恢复；需要点“结束”再开新一组 / No auto-resume; tap Stop and start a new set
+- 并脚跳通常较准，轮换跳已明显改善 / Feet-together is close; alternating has improved substantially
+- 最近一次实跳 100 计 101，误差 +1 / Latest 100-jump test counted 101 (+1)
+- 停跳后需连续 3 次有效跳跃才恢复 / Resume needs 3 verified jumps after a pause
+- 极端遮挡、低抬腿或转身仍可能造成个别误差 / Extreme occlusion, very low leg lift or turning can still cause small errors
 - 影子分类器仍会漏掉部分真实跳跃 / The shadow classifier still misses some real jumps
 
 ---

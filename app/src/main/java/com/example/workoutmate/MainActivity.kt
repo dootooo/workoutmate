@@ -66,6 +66,7 @@ class MainActivity : AppCompatActivity() {
     private val cameraExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private val replayRecorder by lazy { ReplayRecorder(this) }
     private val jumpGateShadow by lazy { JumpGateShadow(this) }
+    private val styleCandidateCounter = StyleCandidateCounter()
 
     private var cameraProvider: ProcessCameraProvider? = null
     private var cameraBound = false
@@ -506,6 +507,7 @@ class MainActivity : AppCompatActivity() {
 
         if (lastPoseAt > 0L && now - lastPoseAt > POSE_LOST_RESET_MS) {
             jumpCounter.reset()
+        styleCandidateCounter.reset()
             clearResumeCandidates()
             logEvent("Pose gap ${now - lastPoseAt}ms; resetting counter")
         }
@@ -520,30 +522,21 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val legSignals = PoseSignal.extractLegSignals(landmarks, torsoOverride = signalTorso)
-        updateJumpStyleAndMotion(now, signal, legSignals, allowSwitch = !isCounting)
+        val styleSwitchAllowed = !isCounting ||
+            (lastJumpAt > 0L && now - lastJumpAt >= STYLE_UNLOCK_GAP_MS)
+        updateJumpStyleAndMotion(now, signal, legSignals, allowSwitch = styleSwitchAllowed)
         if (isCounting || isPaused) {
             if (now - lastLegMotionAt >= LEG_QUIET_FREEZE_MS) {
                 updateSessionStatus(R.string.status_no_motion)
                 return
             }
         }
-        // Automatic resume is disabled: after a pause, upper-body movements
-        // (wiping sweat, hands on hips) must never restart the counter.
-        if (isPaused) {
-            updateSessionStatus(R.string.status_paused)
-            return
-        }
-        val activeSignal = if (alternatingStyle && legSignals != null) {
-            legSignals.top
-        } else {
-            signal
-        }
-        val counted = jumpCounter.process(activeSignal, now)
+        val counted = styleCandidateCounter.update(landmarks, signalTorso, now)
         // A count is only valid while the lower body is actually moving; arm
         // movements must not be able to append counts after the set stops.
         val validCount = counted &&
             now - lastLegMotionAt <= LEG_EVENT_MAX_AGE_MS &&
-            jumpCounter.state.amplitude >= MIN_COUNT_AMPLITUDE
+            styleCandidateCounter.lastAmplitude >= MIN_COUNT_AMPLITUDE
         val footPoint = lowestFootPoint(landmarks)
         if (validCount && footPoint != null) {
             val guide = guideOverlay
@@ -558,7 +551,7 @@ class MainActivity : AppCompatActivity() {
         if (now - lastSignalLogAt >= 2000L) {
             lastSignalLogAt = now
             logEvent(
-                "Signal amp=${jumpCounter.state.amplitude} " +
+                "Signal amp=${styleCandidateCounter.lastAmplitude} " +
                     "phase=${jumpCounter.state.phase}"
             )
         }
@@ -727,6 +720,7 @@ class MainActivity : AppCompatActivity() {
         mismatchFrames = 0
         reacquireFrames = 0
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         runOnUiThread {
             if (isSessionRunning) {
                 statusText.text = getString(R.string.status_occluded)
@@ -741,6 +735,7 @@ class MainActivity : AppCompatActivity() {
         mismatchFrames = 0
         reacquireFrames = 0
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         lastJumpAt = now
         runOnUiThread {
             if (isSessionRunning) {
@@ -816,6 +811,7 @@ class MainActivity : AppCompatActivity() {
         isSessionRunning = true
         waitingForBody = true
         isCounting = false
+        styleCandidateCounter.reset()
         styleSamples.clear()
         styleKnown = false
         alternatingStyle = false
@@ -834,6 +830,7 @@ class MainActivity : AppCompatActivity() {
         clearResumeCandidates()
         fullBodySince = 0L
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         footCounter.reset()
         lockHipX = null
         lockHipY = null
@@ -967,6 +964,7 @@ class MainActivity : AppCompatActivity() {
         handler.removeCallbacks(autoPauseRunnable)
         handler.removeCallbacks(timerRunnable)
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         footCounter.resetPhase()
 
         if (sessionStartAt > 0L) {
@@ -993,6 +991,7 @@ class MainActivity : AppCompatActivity() {
         lastMotionAt = now
         lastLegMotionAt = now
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         footCounter.resetPhase()
         runOnUiThread {
             statusText.text = getString(R.string.status_counting)
@@ -1017,6 +1016,7 @@ class MainActivity : AppCompatActivity() {
         clearResumeCandidates()
         fullBodySince = 0L
         jumpCounter.reset()
+        styleCandidateCounter.reset()
         footCounter.reset()
         lockHipX = null
         lockHipY = null
@@ -1250,6 +1250,7 @@ class MainActivity : AppCompatActivity() {
         private const val STYLE_ENTER_RATIO = 0.55f
         private const val STYLE_EXIT_RATIO = 0.42f
         private const val STYLE_HOLD_MS = 600L
+        private const val STYLE_UNLOCK_GAP_MS = 800L
         private const val LOCK_MAX_DX = 0.80f
         private const val LOCK_MAX_DY = 0.90f
         private const val LOCK_TORSO_MIN = 0.25f
