@@ -49,3 +49,4 @@ test3,1795096312739,,,,,4,47,100,65,0-4:negative;4-47:jump;47-999:standing_after
 test4,1795096369660,,,,,5,46,100,94,0-5:negative;5-46:jump;46-999:standing_after_jump
 tail1,1795097585300,,,,,6,47,100,161,0-6:negative;6-47:jump;47-999:standing_walk
 tail2,1795097672327,,,,,5,45,100,117,0-5:negative;5-45:jump;45-999:standing_wipe_sweat_walk
+recent94,1795825316426,,,,,5.2,48,94,99,0-5.2:negative;5.2-48:jump;48-999:standing_walk_out
