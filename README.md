@@ -196,6 +196,18 @@ THIRD_PARTY_NOTICES.md  第三方许可 / third-party notices
 
 ---
 
+## 算法参考 / Algorithm references
+
+早期离线研究参考过以下公开实现；外部仓库未随本项目分发：
+
+- [Tracking Physical Activities with MediaPipe and OpenCV](https://github.com/Pushtogithub23/Tracking-Physical-Activities-with-MediaPipe-and-OpenCV) — MIT License
+- [RopeSkippingCounter](https://github.com/chenwr727/RopeSkippingCounter) — MIT License
+
+These external repositories are not vendored in this project; they are kept as
+links only.
+
+---
+
 ## 第三方许可 / Third-party notices
 
 本项目使用 MoveNet、TensorFlow Lite、CameraX 等开源组件，详见
