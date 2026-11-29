@@ -541,7 +541,9 @@ class MainActivity : AppCompatActivity() {
         val counted = jumpCounter.process(activeSignal, now)
         // A count is only valid while the lower body is actually moving; arm
         // movements must not be able to append counts after the set stops.
-        val validCount = counted && now - lastLegMotionAt <= LEG_EVENT_MAX_AGE_MS
+        val validCount = counted &&
+            now - lastLegMotionAt <= LEG_EVENT_MAX_AGE_MS &&
+            jumpCounter.state.amplitude >= MIN_COUNT_AMPLITUDE
         val footPoint = lowestFootPoint(landmarks)
         if (validCount && footPoint != null) {
             val guide = guideOverlay
@@ -1242,6 +1244,7 @@ class MainActivity : AppCompatActivity() {
         private const val LEG_MOTION_RANGE = 0.05f
         private const val LEG_QUIET_FREEZE_MS = 500L
         private const val LEG_EVENT_MAX_AGE_MS = 300L
+        private const val MIN_COUNT_AMPLITUDE = 0.05f
         private const val STYLE_WINDOW_MS = 1200L
         private const val STYLE_MIN_HIP_RANGE = 0.03f
         private const val STYLE_ENTER_RATIO = 0.55f
