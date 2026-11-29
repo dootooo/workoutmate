@@ -24,28 +24,6 @@ are still offline / debug-shadow research.
 | 数据 / Data | 仅成人数据参与当前模型；儿童数据排除 / Adult-only model; children's data excluded |
 | 平台 / Platform | Android API 24–37 |
 
-### 当前实测 / Recent measurements
-
-最近一次分段测试 / Latest segmented test:
-
-```text
-实跳 20 + 10 + 20 = 50
-App 计数 47
-站定、挠头、擦汗、叉腰未增加
-```
-
-之前四组各实跳 100 个 / Previous four sessions, 100 real jumps each:
-
-| 风格 / Style | App 计数 / App count | 说明 / Notes |
-|---|---:|---|
-| 并脚 / Feet together | 103 | 基本准确 / Close |
-| 并脚 / Feet together | 105 | 基本准确 / Close |
-| 轮换高抬腿 / Alternating, high lift | 90 | 少计 / Undercount |
-| 轮换低抬腿 / Alternating, low lift | 69 | 明显少计 / Significant undercount |
-
-当前剩余误差主要是少计，不再由站定/擦汗动作造成。  
-The remaining error is mainly undercount, not post-set arm false positives.
-
 ---
 
 ## 功能 / Features
