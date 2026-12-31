@@ -55,6 +55,10 @@ FEATURE_NAMES = [
     "wrist_x_range",
     "hand_head_min",
     "hand_head_mean",
+    "leg_top_range",
+    "leg_diff_range",
+    "leg_diff_mad",
+    "style_ratio",
 ]
 
 
@@ -90,6 +94,13 @@ def frame_features(frame):
     # Lowest ankle is the most likely planted foot.
     ankle_y = max(q[1] for q in ankles if q[2] >= 0.2) if any(q[2] >= 0.2 for q in ankles) else None
     knee_y = max(q[1] for q in knee if q[2] >= 0.2) if any(q[2] >= 0.2 for q in knee) else None
+    left_ankle = p[15]
+    right_ankle = p[16]
+    top_leg = None
+    leg_diff = None
+    if left_ankle[2] >= 0.2 and right_ankle[2] >= 0.2:
+        top_leg = min(left_ankle[1], right_ankle[1]) / torso
+        leg_diff = abs(left_ankle[1] - right_ankle[1]) / torso
     heads = [q for q in p[0:5] if q[2] >= 0.2]
     wrists = [q for q in p[9:11] if q[2] >= 0.2]
     head = None
@@ -116,6 +127,8 @@ def frame_features(frame):
         "torso": torso,
         "ankle_y": ankle_y / torso if ankle_y is not None else None,
         "knee_y": knee_y / torso if knee_y is not None else None,
+        "top_leg": top_leg,
+        "leg_diff": leg_diff,
         "visibility": visibility,
         "shoulder_hip": (shoulder_y - hip_y) / torso,
         "head_x": head[0] / torso if head is not None else None,
@@ -161,6 +174,8 @@ def window_vector(rows):
     wrist_y = [r["wrist_y"] for r in rows if r["wrist_y"] is not None]
     wrist_x = [r["wrist_x"] for r in rows if r["wrist_x"] is not None]
     hand_head = [r["hand_head"] for r in rows if r["hand_head"] is not None]
+    leg_tops = [r["top_leg"] for r in rows if r["top_leg"] is not None]
+    leg_diffs = [r["leg_diff"] for r in rows if r["leg_diff"] is not None]
     s = np.asarray(signals, dtype=float)
     amp = float(np.percentile(s, 95) - np.percentile(s, 5))
     std = float(np.std(s))
@@ -206,6 +221,10 @@ def window_vector(rows):
         float(max(wrist_x) - min(wrist_x)) if wrist_x else 0.0,
         float(min(hand_head)) if hand_head else 0.0,
         float(np.mean(hand_head)) if hand_head else 0.0,
+        float(max(leg_tops) - min(leg_tops)) if leg_tops else 0.0,
+        float(max(leg_diffs) - min(leg_diffs)) if leg_diffs else 0.0,
+        float(np.mean(np.abs(np.diff(leg_diffs)))) if len(leg_diffs) > 1 else 0.0,
+        float((max(leg_diffs) - min(leg_diffs)) / max(amp, 1e-6)) if leg_diffs else 0.0,
     ]
 
 

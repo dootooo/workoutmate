@@ -1,0 +1,991 @@
+{
+  "sessions": 49,
+  "accuracy": 0.9425435765009683,
+  "tpr": 0.9579517069109076,
+  "tnr": 0.889367816091954,
+  "auc": 0.9526143204417775,
+  "count_mae": 2.7551020408163267,
+  "count_max_error": 24,
+  "session_rows": [
+    {
+      "group": {
+        "group": "3",
+        "session_id": "1794227635603",
+        "age": "64",
+        "sex": "F",
+        "height_cm": "155",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "29",
+        "actual_jumps": "55",
+        "app_count": "90",
+        "segments": "0-6:negative;6-9:jump;9-13:negative;13-29:jump;29-999:standing_fixing_hair"
+      },
+      "actual": 55,
+      "predicted": 31,
+      "error": 24,
+      "tpr": 0.7948717948717948,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "6",
+        "session_id": "1794227093892",
+        "age": "37",
+        "sex": "F",
+        "height_cm": "155",
+        "video_duration_s": "43",
+        "jump_start_s": "9",
+        "jump_end_s": "30",
+        "actual_jumps": "50",
+        "app_count": "67",
+        "segments": "0-9:negative;9-30:jump;30-43:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 30,
+      "error": 20,
+      "tpr": 0.7,
+      "tnr": 0.9333333333333333
+    },
+    {
+      "group": {
+        "group": "style2",
+        "session_id": "1795013425395",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "10",
+        "jump_end_s": "53",
+        "actual_jumps": "100",
+        "app_count": "105",
+        "segments": "0-10:negative;10-53:jump;53-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 88,
+      "error": 12,
+      "tpr": 0.88,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4p1",
+        "session_id": "1794400404222",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "50",
+        "app_count": "65",
+        "segments": "0-3:negative;3-27:jump;27-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 57,
+      "error": 7,
+      "tpr": 0.9615384615384616,
+      "tnr": 0.7666666666666667
+    },
+    {
+      "group": {
+        "group": "recent94",
+        "session_id": "1795825316426",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "5.2",
+        "jump_end_s": "48",
+        "actual_jumps": "94",
+        "app_count": "99",
+        "segments": "0-5.2:negative;5.2-48:jump;48-999:standing_walk_out"
+      },
+      "actual": 94,
+      "predicted": 101,
+      "error": 7,
+      "tpr": 0.9615384615384616,
+      "tnr": 0.9090909090909091
+    },
+    {
+      "group": {
+        "group": "hard2",
+        "session_id": "1795012027891",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "100",
+        "app_count": "115",
+        "segments": "0-8:negative;8-51:jump;51-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 94,
+      "error": 6,
+      "tpr": 0.94,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "style4",
+        "session_id": "1795013544830",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "15",
+        "jump_end_s": "50",
+        "actual_jumps": "100",
+        "app_count": "69",
+        "segments": "0-15:negative;15-50:jump;50-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 94,
+      "error": 6,
+      "tpr": 0.9591836734693877,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "test1",
+        "session_id": "1795096175453",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "4",
+        "jump_end_s": "47",
+        "actual_jumps": "100",
+        "app_count": "104",
+        "segments": "0-4:negative;4-47:jump;47-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 94,
+      "error": 6,
+      "tpr": 0.945054945054945,
+      "tnr": 0.38461538461538464
+    },
+    {
+      "group": {
+        "group": "9",
+        "session_id": "1794231459173",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "65",
+        "jump_start_s": "7",
+        "jump_end_s": "50",
+        "actual_jumps": "98",
+        "app_count": "105",
+        "segments": "0-7:negative;7-38:jump;38-42:negative;42-50:jump;50-999:standing_fixing_rope"
+      },
+      "actual": 98,
+      "predicted": 103,
+      "error": 5,
+      "tpr": 0.99,
+      "tnr": 0.5555555555555556
+    },
+    {
+      "group": {
+        "group": "v4p3",
+        "session_id": "1794402280000",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "50",
+        "app_count": "76",
+        "segments": "0-8:negative;8-29:jump;29-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 55,
+      "error": 5,
+      "tpr": 0.9807692307692307,
+      "tnr": 0.9411764705882353
+    },
+    {
+      "group": {
+        "group": "test2",
+        "session_id": "1795096247910",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "5",
+        "jump_end_s": "45",
+        "actual_jumps": "100",
+        "app_count": "93",
+        "segments": "0-5:negative;5-45:jump;45-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 95,
+      "error": 5,
+      "tpr": 0.95,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "mix14",
+        "session_id": "1794398221261",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "50",
+        "app_count": "67",
+        "segments": "0-3:negative;3-28:jump;28-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 54,
+      "error": 4,
+      "tpr": 0.9811320754716981,
+      "tnr": 0.9047619047619048
+    },
+    {
+      "group": {
+        "group": "style3",
+        "session_id": "1795013496441",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "7",
+        "jump_end_s": "42",
+        "actual_jumps": "100",
+        "app_count": "90",
+        "segments": "0-7:negative;7-42:jump;42-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 104,
+      "error": 4,
+      "tpr": 0.9903846153846154,
+      "tnr": 0.6666666666666666
+    },
+    {
+      "group": {
+        "group": "test3",
+        "session_id": "1795096312739",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "4",
+        "jump_end_s": "47",
+        "actual_jumps": "100",
+        "app_count": "65",
+        "segments": "0-4:negative;4-47:jump;47-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 104,
+      "error": 4,
+      "tpr": 0.9811320754716981,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "test4",
+        "session_id": "1795096369660",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "5",
+        "jump_end_s": "46",
+        "actual_jumps": "100",
+        "app_count": "94",
+        "segments": "0-5:negative;5-46:jump;46-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 104,
+      "error": 4,
+      "tpr": 0.9719626168224299,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "tail1",
+        "session_id": "1795097585300",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "47",
+        "actual_jumps": "100",
+        "app_count": "161",
+        "segments": "0-6:negative;6-47:jump;47-999:standing_walk"
+      },
+      "actual": 100,
+      "predicted": 96,
+      "error": 4,
+      "tpr": 1.0,
+      "tnr": 0.9333333333333333
+    },
+    {
+      "group": {
+        "group": "12",
+        "session_id": "1794233123091",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "5",
+        "jump_end_s": "26",
+        "actual_jumps": "50",
+        "app_count": "55",
+        "segments": "0-5:negative;5-26:jump;26-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 48,
+      "error": 2,
+      "tpr": 0.9411764705882353,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "14",
+        "session_id": "1794233219136",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "29",
+        "actual_jumps": "50",
+        "app_count": "54",
+        "segments": "0-6:negative;6-29:jump;29-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 52,
+      "error": 2,
+      "tpr": 0.9811320754716981,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "4",
+        "session_id": "1794227529452",
+        "age": "38",
+        "sex": "M",
+        "height_cm": "170",
+        "video_duration_s": "49",
+        "jump_start_s": "11",
+        "jump_end_s": "32",
+        "actual_jumps": "50",
+        "app_count": "75",
+        "segments": "0-11:negative;11-32:jump;32-49:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 51,
+      "error": 1,
+      "tpr": 0.9803921568627451,
+      "tnr": 0.875
+    },
+    {
+      "group": {
+        "group": "7",
+        "session_id": "1794230229600",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "52",
+        "jump_start_s": "8",
+        "jump_end_s": "50",
+        "actual_jumps": "100",
+        "app_count": "118",
+        "segments": "0-8:negative;8-10:jump;10-14:negative;14-50:jump;50-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 101,
+      "error": 1,
+      "tpr": 0.9595959595959596,
+      "tnr": 0.6842105263157895
+    },
+    {
+      "group": {
+        "group": "8",
+        "session_id": "1794231250050",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "45",
+        "jump_start_s": "5",
+        "jump_end_s": "38",
+        "actual_jumps": "89",
+        "app_count": "86",
+        "segments": "0-5:negative;5-38:jump;38-999:standing_after_jump"
+      },
+      "actual": 89,
+      "predicted": 90,
+      "error": 1,
+      "tpr": 0.9782608695652174,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "10",
+        "session_id": "1794233053174",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "7",
+        "jump_end_s": "25",
+        "actual_jumps": "50",
+        "app_count": "50",
+        "segments": "0-7:negative;7-25:jump;25-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 51,
+      "error": 1,
+      "tpr": 0.9807692307692307,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "11",
+        "session_id": "1794233091416",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "25",
+        "actual_jumps": "50",
+        "app_count": "52",
+        "segments": "0-6:negative;6-25:jump;25-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 51,
+      "error": 1,
+      "tpr": 0.9622641509433962,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "15",
+        "session_id": "1794233268819",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "28",
+        "actual_jumps": "50",
+        "app_count": "55",
+        "segments": "0-6:negative;6-28:jump;28-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 51,
+      "error": 1,
+      "tpr": 0.9807692307692307,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "17",
+        "session_id": "1794233354462",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "7",
+        "jump_end_s": "36",
+        "actual_jumps": "29",
+        "app_count": "78",
+        "segments": "0-7:negative;7-12:jump;12-13:negative;13-25:negative;26-36:jump;36-999:standing_after_jump"
+      },
+      "actual": 29,
+      "predicted": 30,
+      "error": 1,
+      "tpr": 0.90625,
+      "tnr": 0.96
+    },
+    {
+      "group": {
+        "group": "style1",
+        "session_id": "1795013321056",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "16",
+        "jump_end_s": "58",
+        "actual_jumps": "100",
+        "app_count": "103",
+        "segments": "0-16:negative;16-58:jump;58-999:standing_after_jump"
+      },
+      "actual": 100,
+      "predicted": 99,
+      "error": 1,
+      "tpr": 0.978021978021978,
+      "tnr": 0.3333333333333333
+    },
+    {
+      "group": {
+        "group": "5",
+        "session_id": "1794227151162",
+        "age": "38",
+        "sex": "M",
+        "height_cm": "170",
+        "video_duration_s": "65",
+        "jump_start_s": "13",
+        "jump_end_s": "33",
+        "actual_jumps": "50",
+        "app_count": "62",
+        "segments": "0-13:negative;13-33:jump;33-65:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 50,
+      "error": 0,
+      "tpr": 1.0,
+      "tnr": 0.875
+    },
+    {
+      "group": {
+        "group": "16",
+        "session_id": "1794233314871",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "7",
+        "jump_end_s": "28",
+        "actual_jumps": "50",
+        "app_count": "57",
+        "segments": "0-7:negative;7-28:jump;28-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 50,
+      "error": 0,
+      "tpr": 0.9615384615384616,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "13",
+        "session_id": "1794233167428",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "6",
+        "jump_end_s": "37",
+        "actual_jumps": "50",
+        "app_count": "66",
+        "segments": "0-6:negative;6-19:jump;19-26:negative;26-37:jump;37-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 50,
+      "error": 0,
+      "tpr": 0.9411764705882353,
+      "tnr": 0.7777777777777778
+    },
+    {
+      "group": {
+        "group": "neg01",
+        "session_id": "1794397718894",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "16",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg02",
+        "session_id": "1794397755560",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "19",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg03",
+        "session_id": "1794397792261",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "30",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg04",
+        "session_id": "1794397840149",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "15",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg05",
+        "session_id": "1794397881692",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "8",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg06",
+        "session_id": "1794397913734",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "4",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg07",
+        "session_id": "1794397935259",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "0",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg09",
+        "session_id": "1794398064226",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "17",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg10",
+        "session_id": "1794398092994",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "22",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg11",
+        "session_id": "1794398122762",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "16",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg12",
+        "session_id": "1794398155404",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "17",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "neg13",
+        "session_id": "1794398173824",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "33",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "mix08",
+        "session_id": "1794397971991",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "50",
+        "app_count": "51",
+        "segments": "0-5:negative;5-25:jump;25-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 50,
+      "error": 0,
+      "tpr": 0.9803921568627451,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4p2",
+        "session_id": "1794400457751",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "50",
+        "app_count": "62",
+        "segments": "0-6:negative;6-25:jump;25-999:standing_after_jump"
+      },
+      "actual": 50,
+      "predicted": 50,
+      "error": 0,
+      "tpr": 1.0,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4n1",
+        "session_id": "1794402445071",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "16",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4n2",
+        "session_id": "1794402477301",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "25",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4n3",
+        "session_id": "1794402523607",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "16",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "v4n4",
+        "session_id": "1794402555212",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "0",
+        "app_count": "18",
+        "segments": ""
+      },
+      "actual": 0,
+      "predicted": 0,
+      "error": 0,
+      "tpr": null,
+      "tnr": 1.0
+    },
+    {
+      "group": {
+        "group": "hard1",
+        "session_id": "1795011934692",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "",
+        "jump_end_s": "",
+        "actual_jumps": "100",
+        "app_count": "116",
+        "segments": "0-14:negative;14-57:jump;57-999:standing_relax"
+      },
+      "actual": 100,
+      "predicted": 100,
+      "error": 0,
+      "tpr": 0.9135802469135802,
+      "tnr": 0.3157894736842105
+    },
+    {
+      "group": {
+        "group": "tail2",
+        "session_id": "1795097672327",
+        "age": "",
+        "sex": "",
+        "height_cm": "",
+        "video_duration_s": "",
+        "jump_start_s": "5",
+        "jump_end_s": "45",
+        "actual_jumps": "100",
+        "app_count": "117",
+        "segments": "0-5:negative;5-45:jump;45-999:standing_wipe_sweat_walk"
+      },
+      "actual": 100,
+      "predicted": 100,
+      "error": 0,
+      "tpr": 0.9900990099009901,
+      "tnr": 1.0
+    }
+  ]
+}
