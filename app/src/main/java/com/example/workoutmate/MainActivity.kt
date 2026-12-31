@@ -130,6 +130,7 @@ class MainActivity : AppCompatActivity() {
     private var isOccluded = false
     private var mismatchFrames = 0
     private var reacquireFrames = 0
+    private var missingPoseFrames = 0
 
     private var poseResultCount = 0
     private var poseFpsWindowStart = 0L
@@ -419,7 +420,13 @@ class MainActivity : AppCompatActivity() {
                 updateSessionStatus(R.string.status_no_person)
                 logPoseLost("no landmarks")
                 jumpCounter.process(null, now)
-                markTargetOccluded()
+                missingPoseFrames += 1
+                // MoveNet confidence flickers for a frame or two at landing.
+                // Resetting on every single missing frame throws away the
+                // swing state and systematically undercounts fast cadence.
+                if (missingPoseFrames >= POSE_MISSING_CONFIRM_FRAMES) {
+                    markTargetOccluded()
+                }
             }
             return
         }
@@ -482,9 +489,13 @@ class MainActivity : AppCompatActivity() {
             updateSessionStatus(R.string.status_no_person)
             logPoseLost("shoulders or hips invisible")
             jumpCounter.process(null, now)
-            markTargetOccluded()
+            missingPoseFrames += 1
+            if (missingPoseFrames >= POSE_MISSING_CONFIRM_FRAMES) {
+                markTargetOccluded()
+            }
             return
         }
+        missingPoseFrames = 0
         if (!matchesTarget(metrics)) {
             if (isOccluded) return
             mismatchFrames += 1
@@ -502,6 +513,7 @@ class MainActivity : AppCompatActivity() {
                 markTargetReacquired(now)
             }
             reacquireFrames = 0
+            missingPoseFrames = 0
             updateTargetLock(metrics)
         }
 
@@ -712,6 +724,10 @@ class MainActivity : AppCompatActivity() {
         lockHipX = (lockHipX ?: metrics.hipX) * 0.9f + metrics.hipX * 0.1f
         lockHipY = (lockHipY ?: metrics.hipY) * 0.9f + metrics.hipY * 0.1f
         lockTorso = (lockTorso ?: metrics.torso) * 0.9f + metrics.torso * 0.1f
+        // Keep the normalisation scale close to the current body size. When
+        // the athlete walks toward the camera the old fixed scale makes the
+        // same physical movement look like a huge jump and adds false counts.
+        signalTorso = lockTorso
     }
 
     private fun markTargetOccluded() {
@@ -719,6 +735,7 @@ class MainActivity : AppCompatActivity() {
         isOccluded = true
         mismatchFrames = 0
         reacquireFrames = 0
+        missingPoseFrames = 0
         jumpCounter.reset()
         styleCandidateCounter.reset()
         runOnUiThread {
@@ -734,6 +751,7 @@ class MainActivity : AppCompatActivity() {
         isOccluded = false
         mismatchFrames = 0
         reacquireFrames = 0
+        missingPoseFrames = 0
         jumpCounter.reset()
         styleCandidateCounter.reset()
         lastJumpAt = now
@@ -839,6 +857,7 @@ class MainActivity : AppCompatActivity() {
         isOccluded = false
         mismatchFrames = 0
         reacquireFrames = 0
+        missingPoseFrames = 0
         lastJumpAt = 0L
         lastMotionAt = 0L
         lastMotionLogAt = 0L
@@ -884,24 +903,28 @@ class MainActivity : AppCompatActivity() {
         } else {
             countdownText.text = getString(R.string.countdown_go)
             handler.postDelayed({
-                if (!isSessionRunning) return@postDelayed
-                countdownText.visibility = View.GONE
-                countPanel.visibility = View.VISIBLE
-                isCounting = true
-                sessionStartAt = SystemClock.elapsedRealtime()
-                sessionEndAt = 0L
-                lastJumpAt = SystemClock.elapsedRealtime()
-                lastMotionAt = SystemClock.elapsedRealtime()
-                lastLegMotionAt = SystemClock.elapsedRealtime()
-                footCounter.resetPhase()
-                statusText.text = getString(R.string.status_counting)
-                startButton.text = getString(R.string.stop)
-                logEvent("Countdown finished; counting started")
-                startTimer()
-                if (!isMinuteMode()) {
-                    startAutoPause()
-                }
+                beginCounting("Countdown finished; counting started")
             }, 450L)
+        }
+    }
+
+    private fun beginCounting(logMessage: String) {
+        if (!isSessionRunning || isCounting) return
+        countdownText.visibility = View.GONE
+        countPanel.visibility = View.VISIBLE
+        isCounting = true
+        sessionStartAt = SystemClock.elapsedRealtime()
+        sessionEndAt = 0L
+        lastJumpAt = SystemClock.elapsedRealtime()
+        lastMotionAt = SystemClock.elapsedRealtime()
+        lastLegMotionAt = SystemClock.elapsedRealtime()
+        footCounter.resetPhase()
+        statusText.text = getString(R.string.status_counting)
+        startButton.text = getString(R.string.stop)
+        logEvent(logMessage)
+        startTimer()
+        if (!isMinuteMode()) {
+            startAutoPause()
         }
     }
 
@@ -961,6 +984,7 @@ class MainActivity : AppCompatActivity() {
         isOccluded = false
         mismatchFrames = 0
         reacquireFrames = 0
+        missingPoseFrames = 0
         handler.removeCallbacks(autoPauseRunnable)
         handler.removeCallbacks(timerRunnable)
         jumpCounter.reset()
@@ -1025,6 +1049,7 @@ class MainActivity : AppCompatActivity() {
         isOccluded = false
         mismatchFrames = 0
         reacquireFrames = 0
+        missingPoseFrames = 0
         lastPoseAt = 0L
         handler.removeCallbacksAndMessages(null)
         countdownText.visibility = View.GONE
@@ -1069,8 +1094,6 @@ class MainActivity : AppCompatActivity() {
         while (styleSamples.isNotEmpty() && now - styleSamples.first.at > STYLE_WINDOW_MS) {
             styleSamples.removeFirst()
         }
-        if (styleSamples.size < 8) return
-
         val hipValues = styleSamples.map { it.hip }
         val hipRange = (hipValues.maxOrNull() ?: 0f) - (hipValues.minOrNull() ?: 0f)
         val topValues = styleSamples.mapNotNull { it.top }
@@ -1088,6 +1111,10 @@ class MainActivity : AppCompatActivity() {
         if (legRange >= LEG_MOTION_RANGE) {
             lastLegMotionAt = now
         }
+        // Style detection needs a full window, but leg-motion gating must be
+        // available from the first frames of a set so the first fast jumps
+        // after the countdown are not discarded as "no motion".
+        if (styleSamples.size < 8) return
 
         // Do not switch the counting signal in the middle of a jump set: a
         // detector reset can produce a spurious count at the switch boundary.
@@ -1237,6 +1264,7 @@ class MainActivity : AppCompatActivity() {
         private const val FULL_BODY_VISIBILITY = 0.25f
         private const val FULL_BODY_STABLE_MS = 650L
         private const val POSE_LOST_RESET_MS = 700L
+        private const val POSE_MISSING_CONFIRM_FRAMES = 5
         private const val AUTO_PAUSE_MS = 3000L
         private const val MOTION_PAUSE_MS = 2500L
         private const val MOTION_LEVEL_THRESHOLD = 1.25f
@@ -1244,7 +1272,7 @@ class MainActivity : AppCompatActivity() {
         private const val LEG_MOTION_RANGE = 0.05f
         private const val LEG_QUIET_FREEZE_MS = 500L
         private const val LEG_EVENT_MAX_AGE_MS = 300L
-        private const val MIN_COUNT_AMPLITUDE = 0.05f
+        private const val MIN_COUNT_AMPLITUDE = 0.035f
         private const val STYLE_WINDOW_MS = 1200L
         private const val STYLE_MIN_HIP_RANGE = 0.03f
         private const val STYLE_ENTER_RATIO = 0.55f

@@ -45,8 +45,16 @@ class RopeSwingCounterTest {
     @Test
     fun ignoresSmallLandmarkJitter() {
         assertEquals(0, countSwing(rateHz = 3.67, amplitude = 0.012f))
-        // Peak-to-peak is 0.04 torso units, below the 0.06 complete-swing gate.
-        assertEquals(0, countSwing(rateHz = 1.5, amplitude = 0.02f))
+        // Peak-to-peak is 0.024 torso units, below the 0.035 swing floor.
+        assertEquals(0, countSwing(rateHz = 1.5, amplitude = 0.012f))
+    }
+
+    @Test
+    fun countsLowAmplitudeFastCadence() {
+        // Short child doing fast, low-bounce jumps: peak-to-peak is only about
+        // 0.04 torso units, with a little landmark noise on top.
+        val count = countSwing(rateHz = 3.5, amplitude = 0.02f, noise = 0.004f)
+        assertTrue("low-amplitude fast cadence undercounted: $count", count in 38..42)
     }
 
     @Test
