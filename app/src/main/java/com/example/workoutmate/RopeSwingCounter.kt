@@ -170,14 +170,17 @@ class RopeSwingCounter {
          * hysteresis, bounded half-cycle timing, and adaptive amplitude.
          * Values are in locked-torso units or milliseconds.
          */
-        const val REVERSAL = 0.03f
-        const val MIN_AMPLITUDE = 0.06f
+        const val REVERSAL = 0.02f
+        // Fast, low-bounce jumps of shorter children can fall well below the
+        // old 0.06 gate (about 2.4 cm for a 40 cm torso). Keep the absolute
+        // floor low and let the adaptive history gate reject post-set noise.
+        const val MIN_AMPLITUDE = 0.035f
         const val MAX_AMPLITUDE = 2.0f
-        const val HALF_MIN_MS = 50L
+        const val HALF_MIN_MS = 30L
         const val HALF_MAX_MS = 700L
         const val CYCLE_MIN_MS = 140L
         const val CYCLE_MAX_MS = 1300L
-        const val ADAPTIVE_ALPHA = 0.27f
+        const val ADAPTIVE_ALPHA = 0.36f
         const val WARMUP_JUMPS = 3
         const val HISTORY_JUMPS = 8
 
