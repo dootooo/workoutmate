@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
     private val cameraExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private val replayRecorder by lazy { ReplayRecorder(this) }
     private val jumpGateShadow by lazy { JumpGateShadow(this) }
-    private val styleCandidateCounter = StyleCandidateCounter()
+    private val styleCandidateCounter = RopeSwingCounter()
 
     private var cameraProvider: ProcessCameraProvider? = null
     private var cameraBound = false
@@ -1263,4 +1263,3 @@ class MainActivity : AppCompatActivity() {
         private const val STATUS_INTERVAL_MS = 700L
     }
 }
-

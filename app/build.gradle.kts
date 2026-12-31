@@ -21,8 +21,9 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                // Keep release unshrunk: the previous package-scoped R8 pass
+                // produced an IllegalAccessError in AndroidX startup on device.
+                enable = false
             }
         }
     }
